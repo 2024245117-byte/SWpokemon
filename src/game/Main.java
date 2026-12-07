@@ -1,8 +1,11 @@
-package GameCharacter;
+package game;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
+import character.*;
+import game.Battle.Result;
 
 /**
  * 게임을 시작하고, 메인 메뉴와 조우 결과를 관리한다.
@@ -10,14 +13,12 @@ import java.util.Scanner;
  */
 public class Main
 {
-    private static final int MAX_HP = 20;
-    private static final int BASE_STRENGTH = 4;
     private static final int WILD_TYPE_COUNT = 3;
 
     public static void main(String[] args)
     {
         Player player = new Player("플레이어");
-        player.addPokemon(new WaterPokemon("물방울이(물)", MAX_HP, BASE_STRENGTH));
+        player.addPokemon(new WaterPokemon("수댕이(물)"));
 
         // Main에서 만든 입력을 Battle에 전달하고, 게임이 끝날 때 닫는다.
         try (Scanner input = new Scanner(System.in))
@@ -72,8 +73,9 @@ public class Main
                 }
 
                 wildIndex = (wildIndex + 1) % WILD_TYPE_COUNT;
-
+                
                 Battle.Result result = battle.run(player, active, wild);
+
                 printBattleResult(result, player, wild);
                 if (result == Battle.Result.INPUT_ENDED)
                 {
@@ -93,7 +95,7 @@ public class Main
             int maxHP = pokemon.getMaxHP();
             if (previousHP < maxHP)
             {
-                pokemon.heal(maxHP - previousHP);
+                player.fullyHeal(pokemon);
             }
             System.out.println(pokemon.getName() + " HP " + previousHP + " → " + pokemon.getHP() + "/" + maxHP);
         }
@@ -156,11 +158,11 @@ public class Main
         switch (wildIndex)
         {
             case 0:
-                return new FirePokemon("불씨(불)", MAX_HP, BASE_STRENGTH);
+                return new FirePokemon("뚜꾸리(불)");
             case 1:
-                return new GrassPokemon("풀잎이(풀)", MAX_HP, BASE_STRENGTH);
+                return new GrassPokemon("주리비얀(풀)");
             default:
-                return new WaterPokemon("물보라(물)", MAX_HP, BASE_STRENGTH);
+                return new WaterPokemon("잉어킹(물)");
         }
     }
 
@@ -170,11 +172,19 @@ public class Main
         {
             case WIN:
                 System.out.println("전투에서 이겼습니다!");
+                List<Pokemon> winLevelUp = player.getPokemonList();
+                for (Pokemon pokemon : winLevelUp) {						//WIN 또는 CAPTURED일 때 포켓몬 레벨 업
+                	pokemon.setLevel(pokemon.getLevel() + 1);
+                }
                 break;
             case CAPTURED:
                 System.out.println("포획에 성공했습니다! 새로 잡은 포켓몬은 " + wild.getName() + "입니다.");
                 System.out.println("잡은 포켓몬의 HP는 " + wild.getHP() + "/" + wild.getMaxHP() + "입니다.");
                 System.out.println("보유 포켓몬은 모두 " + player.getPokemonList().size() + "마리입니다.");
+                List<Pokemon> capturedLevelUp = player.getPokemonList();
+                for (Pokemon pokemon : capturedLevelUp) {
+                	pokemon.setLevel(pokemon.getLevel() + 1);
+                }
                 break;
             case LOSE:
                 System.out.println("출전한 포켓몬이 쓰러져 이번 조우에서 졌습니다.");

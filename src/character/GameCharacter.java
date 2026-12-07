@@ -1,4 +1,4 @@
-package GameCharacter;
+package character;
 
 public class GameCharacter {
 	private String name;
@@ -10,6 +10,11 @@ public class GameCharacter {
 	
 	public GameCharacter(String name) {
 		this.name = name;
+	}
+	
+	public void printStatus() {
+		System.out.println("**** 포켓몬 정보 ****");
+		System.out.println("이름 : " + name);
 	}
 	
 	//getter and setter

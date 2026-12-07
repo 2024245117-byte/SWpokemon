@@ -1,7 +1,9 @@
-package GameCharacter;
+package game;
 
 import java.util.Random;
 import java.util.Scanner;
+
+import character.*;
 
 /**
  * 야생 조우 한 건의 행동과 반격을 진행하고 결과를 Main에 돌려준다.
@@ -70,7 +72,7 @@ public class Battle
                 {
                     System.out.println("포획 확률 " + captureChance + "%");
                     // Battle에서 난수를 한 번 뽑고, 통과하면 Player가 HP 조건 확인과 등록을 맡는다.
-                    if (random.nextInt(100) < captureChance && player.getcha(wild))
+                    if (random.nextInt(100) < captureChance && player.catchPokemon(wild))
                     {
                         return Result.CAPTURED;
                     }
@@ -93,8 +95,7 @@ public class Battle
                     continue;
                 }
 
-                int healAmount = Math.max(1, maxHP / 4);
-                active.heal(healAmount);
+                player.heal(active);
                 healUsed = true;
                 // 최대 HP에 걸리면 회복량이 줄어들므로 실제 HP 차이를 보여 준다.
                 int restoredHP = active.getHP() - currentHP;

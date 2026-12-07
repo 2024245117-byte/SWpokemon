@@ -1,4 +1,4 @@
-package GameCharacter;
+package character;
 import java.util.*;
 
 public class Player extends GameCharacter {
@@ -18,21 +18,38 @@ public class Player extends GameCharacter {
 	}
 	
 	//method
-	public boolean getcha(Pokemon catchPokemon) {
-		//구현 예정!!!!!!!!
-		return true;
+	public boolean catchPokemon(Pokemon catchPokemon) {
+		if (catchPokemon.getHP() < catchPokemon.getMaxHP() / 2) {
+			pokemonList.add(catchPokemon);
+			return true;
+		}
+		
+		else {
+			return false;
+		}
+	}
+	
+	public void addPokemon(Pokemon myPokemon) {
+		pokemonList.add(myPokemon);
 	}
 	
 	public void heal(Pokemon healToPokemon) {
-		System.out.println("**** Healing the pokemon ****");
-		System.out.println(healToPokemon.getName() + "'s HP: " + healToPokemon.getHP()
-		+ " -> " + healToPokemon.getHP() + 15);
-		System.out.println(healToPokemon.getName() + " has recoverd!");
-		healToPokemon.setHP(healToPokemon.getHP() + 15);
+		if (healToPokemon.getHP() + 15 < healToPokemon.getMaxHP()) {
+			healToPokemon.setHP(healToPokemon.getHP() + 15);
+		}
+		else {
+			healToPokemon.setHP(healToPokemon.getMaxHP());
+		}
+		
 	}
 	
+	public void fullyHeal(Pokemon healToPokemon) {
+			healToPokemon.setHP(healToPokemon.getMaxHP());
+	}
+		
+	
 	public void showPokemon() {
-		System.out.println("**** My pokemon ****");
+		System.out.println("**** 보유 포켓몬 ****");
 		
 		int number = 1;
 		for (Pokemon pokemon : pokemonList) {
